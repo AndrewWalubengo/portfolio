@@ -1,0 +1,146 @@
+mport SectionTitle from "./SectionTitle";
+import { Users, Mail } from "lucide-react";
+
+const refs = [
+  {
+    name: "Jacinta Chege",
+    role: "ICT Mentor",
+    email: "jacinta.chege213@gmail.com",
+  },
+  {
+    name: "Boniface Mutuku",
+    role: "Computer Studies Teacher — Dawamu Secondary Leadership School",
+    email: "bonifacemutuku@dawamu.ac.ke",
+  },
+  {
+    name: "Headteacher or Deputy",
+    role: "Dawamu Secondary Leadership School",
+    email: null,
+  },
+];
+
+export default function References() {
+  return (
+    <section className="mb-12">
+      <SectionTitle icon={Users}>References</SectionTitle>
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+        <p className="text-sm text-slate-500 mb-4">Available upon request. Suggested contacts:</p>
+        <div className="space-y-3">
+          {refs.map((ref, i) => (
+            <div key={i} className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center shrink-0 text-blue-600 font-bold text-sm">
+                {i + 1}
+              </div>
+              <div>
+                <p className="text-slate-700 text-sm font-semibold">{ref.name}</p>
+                <p className="text-slate-500 text-xs">{ref.role}</p>
+                {ref.email && (
+                  <a href__={`mailto:${ref.email}`} className="flex items-center gap-1 text-blue-500 text-xs mt-0.5 hover:underline">
+                    <Mail className="w-3 h-3" />{ref.email}
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+components/portfolio/Extracurricular.jsx
+
+import SectionTitle from "./SectionTitle";
+import { Star } from "lucide-react";
+
+const activities = [
+  "Member – School Computer Studies / ICT Club (2023 – Present)",
+  "Self-taught data science via free resources: Kaggle Learn, freeCodeCamp, YouTube (Corey Schafer, Sentdex), Google Data Analytics Certificate",
+  "Participated in online Kaggle competitions, school data challenges, and hackathons",
+  "Participated in Wavumbuzi Entrepreneurship Competition",
+  "Participated in Code Olympiad",
+  "Certificates: Coursera / Google Data Analytics, Kaggle micro-courses (add yours here)",
+];
+
+export default function Extracurricular() {
+  return (
+    <section className="mb-12">
+      <SectionTitle icon={Star}>Extracurricular Activities & Achievements</SectionTitle>
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 space-y-3">
+        {activities.map((a, i) => (
+          <div key={i} className="flex items-start gap-3">
+            <div className="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0" />
+            <p className="text-slate-600 text-sm">{a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+components/portfolio/Header.jsx
+
+import { Mail, Phone, MapPin, Calendar } from "lucide-react";
+
+export default function Header() {
+  return (
+    <header className="text-center mb-16">
+      <div className="inline-block mb-6">
+        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center mx-auto mb-4 shadow-xl">
+          <span className="text-white text-3xl font-bold">AW</span>
+        </div>
+      </div>
+      <h1 className="text-4xl md:text-5xl font-bold text-slate-800 tracking-tight mb-2">
+        Andrew Walubengo Macharia
+      </h1>
+      <p className="text-blue-600 font-semibold text-lg mb-1 tracking-wide uppercase text-sm">
+        Form 4 Student · Data Science Enthusiast · Scholarship Applicant
+      </p>
+      <div className="w-16 h-1 bg-gradient-to-r from-blue-500 to-blue-700 mx-auto rounded-full my-5" />
+      <div className="flex flex-wrap justify-center gap-4 text-sm text-slate-500">
+        <span className="flex items-center gap-1.5">
+          <Calendar className="w-4 h-4 text-blue-500" />
+          Age: 17 · Born 20 May 2008
+        </span>
+        <span className="flex items-center gap-1.5">
+          <MapPin className="w-4 h-4 text-blue-500" />
+          Nairobi, Kenya
+        </span>
+        <a href__="mailto:cdoompster@gmail.com" className="flex items-center gap-1.5 hover:text-blue-600 transition-colors">
+          <Mail className="w-4 h-4 text-blue-500" />
+          cdoompster@gmail.com
+        </a>
+        <span className="flex items-center gap-1.5">
+          <Phone className="w-4 h-4 text-blue-500" />
+          +254-XXX-XXX-XXX
+        </span>
+      </div>
+    </header>
+  );
+}
+components/portfolio/PersonalStatement.jsx
+
+import SectionTitle from "./SectionTitle";
+import { MessageSquare } from "lucide-react";
+
+export default function PersonalStatement() {
+  return (
+    <section className="mb-12">
+      <SectionTitle icon={MessageSquare}>Personal Statement</SectionTitle>
+      <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-8 shadow-lg text-white space-y-4">
+        <p className="text-slate-300 leading-relaxed">
+          My name is <span className="text-white font-semibold">Andrew Walubengo Macharia</span>, a 17-year-old Form 4 student at Dawamu Secondary Leadership School for Boys near Nairobi (born 20 May 2008).
+          I discovered data science through curiosity about how numbers can reveal solutions to everyday challenges in Kenya — like improving school performance, predicting better farming outcomes, or understanding urban pollution effects.
+        </p>
+        <p className="text-slate-300 leading-relaxed">
+          Self-learning Python, pandas, and visualization tools via free online platforms, I have completed exploratory data analysis projects on local issues.
+          These experiences showed me the power of data to drive decisions and create positive change. A scholarship would enable me to pursue formal university training in Data Science or Analytics,
+          where I can advance to machine learning and build tools for Kenyan problems (e.g., agritech insights or education equity analysis).
+          Long-term, I aim to return knowledge by mentoring youth in data skills and contributing to data-driven development in Kenya.
+        </p>
+        <p className="text-slate-300 leading-relaxed">
+          I am dedicated, analytical, and eager to learn — ready to turn data into impact. Contact me at{" "}
+          <a href__="mailto:cdoompster@gmail.com" className="text-blue-400 hover:text-blue-300 underline">cdoompster@gmail.com</a> for more details.
+        </p>
+      </div>
+    </section>
+  );
+}
